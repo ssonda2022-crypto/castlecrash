@@ -1815,14 +1815,21 @@ export class GameEngine {
 
     const aliveEnemiesInDir: Record<Direction, number> = { N: 0, E: 0, S: 0, W: 0 };
     let aliveEnemiesTotal = 0;
+    const aliveEnemies: CombatUnitState[] = [];
+    const aliveAllies: CombatUnitState[] = [];
     for (let i = 0; i < player.units.length; i++) {
       const u = player.units[i];
       if (!u.spawned && elapsed >= u.spawnDelaySec) {
         u.spawned = true;
       }
-      if (u.team === 'enemy' && u.hp > 0) {
-        aliveEnemiesInDir[u.direction] += 1;
-        aliveEnemiesTotal += 1;
+      if (u.hp > 0) {
+        if (u.team === 'enemy') {
+          aliveEnemiesInDir[u.direction] += 1;
+          aliveEnemiesTotal += 1;
+          if (u.spawned) aliveEnemies.push(u);
+        } else if (u.spawned) {
+          aliveAllies.push(u);
+        }
       }
     }
 
@@ -1854,11 +1861,16 @@ export class GameEngine {
 
         let nearestAlly: CombatUnitState | null = null;
         let nearestAllyDist = aggroR;
-        for (let j = 0; j < player.units.length; j++) {
-          const other = player.units[j];
-          if (!other.spawned || other.hp <= 0 || other.team !== 'ally') continue;
-          if (other.state === 'SUPPORT_TRANSIT' && !wall.breached) continue;
-          const d = Math.hypot(other.x - u.x, other.z - u.z);
+        const wallBreached = wall.breached;
+        for (let j = 0; j < aliveAllies.length; j++) {
+          const other = aliveAllies[j];
+          if (other.hp <= 0) continue;
+          if (!wallBreached && other.state === 'SUPPORT_TRANSIT') continue;
+          const adx = other.x - u.x;
+          if (adx > nearestAllyDist || adx < -nearestAllyDist) continue;
+          const adz = other.z - u.z;
+          if (adz > nearestAllyDist || adz < -nearestAllyDist) continue;
+          const d = Math.hypot(adx, adz);
           if (d <= nearestAllyDist) {
             nearestAllyDist = d;
             nearestAlly = other;
@@ -1980,15 +1992,19 @@ export class GameEngine {
             u.supportTransit.waypointIndex >= u.supportTransit.waypoints.length - 1;
           let interceptEnemy: CombatUnitState | null = null;
           let interceptDist = defAggroR;
-          for (let j = 0; j < player.units.length; j++) {
-            const other = player.units[j];
-            if (!other.spawned || other.hp <= 0 || other.team !== 'enemy') continue;
+          for (let j = 0; j < aliveEnemies.length; j++) {
+            const other = aliveEnemies[j];
+            if (other.hp <= 0) continue;
             const insideCourtyard =
               Math.abs(other.x) < wallD - 0.3 && Math.abs(other.z) < wallD - 0.3;
             if (!insideCourtyard && !(nearGateExit && other.direction === u.supportTransit.toDir)) {
               continue;
             }
-            const d = Math.hypot(other.x - u.x, other.z - u.z);
+            const adx = other.x - u.x;
+            if (adx > interceptDist || adx < -interceptDist) continue;
+            const adz = other.z - u.z;
+            if (adz > interceptDist || adz < -interceptDist) continue;
+            const d = Math.hypot(adx, adz);
             if (d <= interceptDist) {
               interceptDist = d;
               interceptEnemy = other;
@@ -2049,10 +2065,14 @@ export class GameEngine {
 
         let nearestEnemy: CombatUnitState | null = null;
         let nearestDist = defAggroR;
-        for (let j = 0; j < player.units.length; j++) {
-          const other = player.units[j];
-          if (!other.spawned || other.hp <= 0 || other.team !== 'enemy') continue;
-          const d = Math.hypot(other.x - u.x, other.z - u.z);
+        for (let j = 0; j < aliveEnemies.length; j++) {
+          const other = aliveEnemies[j];
+          if (other.hp <= 0) continue;
+          const adx = other.x - u.x;
+          if (adx > nearestDist || adx < -nearestDist) continue;
+          const adz = other.z - u.z;
+          if (adz > nearestDist || adz < -nearestDist) continue;
+          const d = Math.hypot(adx, adz);
           if (d <= nearestDist) {
             nearestDist = d;
             nearestEnemy = other;
@@ -2062,14 +2082,9 @@ export class GameEngine {
         if (!nearestEnemy && aliveEnemiesInDir[u.direction] > 0) {
           let bestOwnEnemy: CombatUnitState | null = null;
           let bestOwnDist = Infinity;
-          for (let j = 0; j < player.units.length; j++) {
-            const other = player.units[j];
-            if (
-              !other.spawned ||
-              other.hp <= 0 ||
-              other.team !== 'enemy' ||
-              other.direction !== u.direction
-            ) {
+          for (let j = 0; j < aliveEnemies.length; j++) {
+            const other = aliveEnemies[j];
+            if (other.hp <= 0 || other.direction !== u.direction) {
               continue;
             }
             const d = Math.hypot(other.x - u.x, other.z - u.z);
@@ -2227,9 +2242,12 @@ export class GameEngine {
       let bestPriority = 99;
       let bestScore = Infinity;
 
-      for (let i = 0; i < player.units.length; i++) {
-        const u = player.units[i];
-        if (!u.spawned || u.hp <= 0 || u.team !== 'enemy') continue;
+      for (let i = 0; i < aliveEnemies.length; i++) {
+        const u = aliveEnemies[i];
+        if (u.hp <= 0) continue;
+        if (u.x > centralRange || u.x < -centralRange || u.z > centralRange || u.z < -centralRange) {
+          continue;
+        }
         const dist = Math.hypot(u.x, u.z);
         if (dist > centralRange) continue;
 
@@ -2294,10 +2312,14 @@ export class GameEngine {
 
       let nearestEnemy: CombatUnitState | null = null;
       let nearestDist = archerRange;
-      for (let i = 0; i < player.units.length; i++) {
-        const u = player.units[i];
-        if (!u.spawned || u.hp <= 0 || u.team !== 'enemy') continue;
-        const d = Math.hypot(u.x - tx, u.z - tz);
+      for (let i = 0; i < aliveEnemies.length; i++) {
+        const u = aliveEnemies[i];
+        if (u.hp <= 0) continue;
+        const adx = u.x - tx;
+        if (adx > nearestDist || adx < -nearestDist) continue;
+        const adz = u.z - tz;
+        if (adz > nearestDist || adz < -nearestDist) continue;
+        const d = Math.hypot(adx, adz);
         if (d <= nearestDist) {
           nearestDist = d;
           nearestEnemy = u;

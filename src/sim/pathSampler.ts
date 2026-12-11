@@ -153,16 +153,24 @@ export function getCurvedPathLength(dir: Direction): number {
   return getArcTable(dir).totalLength;
 }
 
+const WALL_CONTACT_CURVE_CACHE: Record<string, number> = {};
+
 export function getCurveLengthToWallContact(dir: Direction, contactOffsetM: number): number {
+  const key = `${dir}:${contactOffsetM}`;
+  const cached = WALL_CONTACT_CURVE_CACHE[key];
+  if (cached !== undefined) return cached;
+
   const table = getArcTable(dir);
   const targetRadialDist = DERIVED_MAP.wallDistance + Math.max(0, contactOffsetM);
   for (let i = 0; i < table.samples.length; i++) {
     const sample = table.samples[i];
     const radial = Math.hypot(sample.x, sample.z);
     if (radial <= targetRadialDist) {
+      WALL_CONTACT_CURVE_CACHE[key] = sample.s;
       return sample.s;
     }
   }
+  WALL_CONTACT_CURVE_CACHE[key] = table.totalLength;
   return table.totalLength;
 }
 
@@ -287,12 +295,20 @@ export function getWallContactPoints(): WallContactPoint[] {
   return points;
 }
 
+let CENTRAL_TOWER_RANGE_CACHE: {
+  maxCenterContactDistM: number;
+  maxSwayContactDistM: number;
+  marginM: number;
+  rangeM: number;
+} | null = null;
+
 export function getCentralTowerDerivedRange(): {
   maxCenterContactDistM: number;
   maxSwayContactDistM: number;
   marginM: number;
   rangeM: number;
 } {
+  if (CENTRAL_TOWER_RANGE_CACHE) return CENTRAL_TOWER_RANGE_CACHE;
   const pts = getWallContactPoints();
   let maxCenterContactDistM = 0;
   let maxSwayContactDistM = 0;
@@ -302,12 +318,13 @@ export function getCentralTowerDerivedRange(): {
   }
   const marginM = GAME_CONFIG.buildings.centralTower.rangeMarginBeyondWallContactM ?? 1.5;
   const rangeM = Number((maxSwayContactDistM + marginM).toFixed(2));
-  return {
+  CENTRAL_TOWER_RANGE_CACHE = {
     maxCenterContactDistM: Number(maxCenterContactDistM.toFixed(2)),
     maxSwayContactDistM: Number(maxSwayContactDistM.toFixed(2)),
     marginM,
     rangeM,
   };
+  return CENTRAL_TOWER_RANGE_CACHE;
 }
 
 

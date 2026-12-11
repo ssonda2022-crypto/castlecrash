@@ -1,0 +1,190 @@
+{
+  "tracks": [
+    {
+      "id": "troop",
+      "name": "병력",
+      "status": "active",
+      "levels": [
+        {
+          "level": 1,
+          "name": "병력 Ⅰ · 체력 훈련",
+          "manaCost": 6,
+          "requiredLabLevel": 1,
+          "summary": "병사 HP +8%",
+          "effects": { "troopHpPct": 0.08 }
+        },
+        {
+          "level": 2,
+          "name": "병력 Ⅱ · 무기 연마",
+          "manaCost": 10,
+          "requiredLabLevel": 1,
+          "summary": "병사 공격력 +8%",
+          "effects": { "troopAtkPct": 0.08 }
+        },
+        {
+          "level": 3,
+          "name": "병력 Ⅲ · 철갑 방호",
+          "manaCost": 16,
+          "requiredLabLevel": 2,
+          "summary": "병사 방어력 +8",
+          "effects": { "troopDefenseAdd": 8 }
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "타워",
+      "status": "active",
+      "levels": [
+        {
+          "level": 1,
+          "name": "타워 Ⅰ · 강철 촉",
+          "manaCost": 7,
+          "requiredLabLevel": 1,
+          "summary": "타워 공격력 +10%",
+          "effects": { "towerDamagePct": 0.10 }
+        },
+        {
+          "level": 2,
+          "name": "타워 Ⅱ · 속사 장치",
+          "manaCost": 11,
+          "requiredLabLevel": 1,
+          "summary": "타워 공격 속도 +10%",
+          "effects": { "towerAttackSpeedPct": 0.10 }
+        },
+        {
+          "level": 3,
+          "name": "타워 Ⅲ · 중량 사격",
+          "manaCost": 18,
+          "requiredLabLevel": 2,
+          "summary": "타워 공격력 +10% (누적 +20%)",
+          "effects": { "towerDamagePct": 0.10 }
+        }
+      ]
+    },
+    {
+      "id": "castle",
+      "name": "성채",
+      "status": "active",
+      "levels": [
+        {
+          "level": 1,
+          "name": "성채 Ⅰ · 성벽 보강",
+          "manaCost": 6,
+          "requiredLabLevel": 1,
+          "summary": "성벽 HP +10%",
+          "effects": { "wallHpPct": 0.10 }
+        },
+        {
+          "level": 2,
+          "name": "성채 Ⅱ · 내성 정비",
+          "manaCost": 10,
+          "requiredLabLevel": 1,
+          "summary": "라운드 종료 시 내성 수리 +25",
+          "effects": { "innerRepairPerRound": 25 }
+        },
+        {
+          "level": 3,
+          "name": "성채 Ⅲ · 아성 증축",
+          "manaCost": 16,
+          "requiredLabLevel": 2,
+          "summary": "내성 최대 HP +100",
+          "effects": { "innerMaxHpAdd": 100 }
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "경제",
+      "status": "active",
+      "levels": [
+        {
+          "level": 1,
+          "name": "경제 Ⅰ · 마나 정련",
+          "manaCost": 6,
+          "requiredLabLevel": 1,
+          "summary": "일꾼 마나 +5% · 기본 골드 +10",
+          "effects": { "workerManaPct": 0.05, "baseGoldPerRoundAdd": 10 }
+        },
+        {
+          "level": 2,
+          "name": "경제 Ⅱ · 영지 세제",
+          "manaCost": 7,
+          "requiredLabLevel": 1,
+          "summary": "라운드 기본 골드 +14 (누적 +24)",
+          "effects": { "baseGoldPerRoundAdd": 14 }
+        },
+        {
+          "level": 3,
+          "name": "경제 Ⅲ · 광맥 심화",
+          "manaCost": 11,
+          "requiredLabLevel": 2,
+          "summary": "일꾼 마나 +10% · 기본 골드 +15 (누적 +39)",
+          "effects": { "workerManaPct": 0.10, "baseGoldPerRoundAdd": 15 }
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "name": "영웅",
+      "status": "inactive",
+      "levels": [
+        {
+          "level": 1,
+          "name": "영웅 Ⅰ · 활력",
+          "manaCost": 9,
+          "requiredLabLevel": 1,
+          "summary": "영웅 HP +8% (4단계 활성)",
+          "effects": { "heroHpPct": 0.08 }
+        },
+        {
+          "level": 2,
+          "name": "영웅 Ⅱ · 무력",
+          "manaCost": 15,
+          "requiredLabLevel": 1,
+          "summary": "영웅 공격력 +8% (4단계 활성)",
+          "effects": { "heroAtkPct": 0.08 }
+        },
+        {
+          "level": 3,
+          "name": "영웅 Ⅲ · 수호",
+          "manaCost": 25,
+          "requiredLabLevel": 2,
+          "summary": "영웅 방어력 +8 (4단계 활성)",
+          "effects": { "heroDefenseAdd": 8 }
+        }
+      ]
+    },
+    {
+      "id": "mobility",
+      "name": "기동",
+      "status": "inactive",
+      "levels": [
+        {
+          "level": 1,
+          "name": "기동 Ⅰ · 행군술",
+          "manaCost": 10,
+          "requiredLabLevel": 1,
+          "summary": "영웅 이동 속도 +8% (4단계 활성)",
+          "effects": { "heroMoveSpeedPct": 0.08 }
+        },
+        {
+          "level": 2,
+          "name": "기동 Ⅱ · 마력 순환",
+          "manaCost": 16,
+          "requiredLabLevel": 1,
+          "summary": "스킬 사이클 단축 -1.5초 (4단계 활성)",
+          "effects": { "heroSkillCycleReductionSec": 1.5 }
+        },
+        {
+          "level": 3,
+          "name": "기동 Ⅲ · 신속 전개",
+          "manaCost": 26,
+          "requiredLabLevel": 2,
+          "summary": "기동력 추가 +8% (4단계 활성)",
+          "effects": { "heroMoveSpeedPct": 0.08 }
+        }
+      ]
+    }
+  ]
+}

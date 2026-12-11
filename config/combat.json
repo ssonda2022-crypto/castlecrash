@@ -1,0 +1,54 @@
+{
+  "approachTimeSec": 8.0,
+  "maxBattleSec": 60,
+  "approachTimeMultipliers": {
+    "soldier": 1.0,
+    "hero": 1.2,
+    "giant": 1.5,
+    "assassin": 0.7,
+    "ranged": 1.2
+  },
+  "supportMove": {
+    "reactionDelaySec": 1.5,
+    "adjacentTimeFactor": 1.1,
+    "oppositeTimeFactor": 1.5,
+    "speedWarningMultiplier": 2.2,
+    "triggerCondition": "ALL_ENEMIES_CLEARED_IN_OWN_DIRECTION_AND_ENEMIES_IN_OTHER_DIRECTION",
+    "keepPriorityToggle": true,
+    "selectedRouteMode": "courtyard",
+    "courtyardKeepClearanceOffset": 5.2,
+    "outerCornerClearanceOffset": 2.52
+  },
+  "damageFormula": {
+    "defenseScale": 100,
+    "minDamage": 1,
+    "magicPenetration": 0
+  },
+  "npcCombat": {
+    "aggroRadiusM": 2.5,
+    "defenderAggroRadiusM": 4.0,
+    "laneSpawnIntervalSec": 0.5,
+    "speedVariancePct": 0.08,
+    "lateralSwayAmplitudeM": 0.4,
+    "lateralSwayFrequencyRad": 1.6,
+    "wallContactOffsetM": 0.45,
+    "keepAttackRadiusM": 3.2,
+    "gateBreachFunnelWidthRatio": 0.72,
+    "separationRadiusM": 1.44,
+    "separationStrength": 2.0,
+    "maxSurvivalRounds": 40,
+    "endGameOnRedCollapse": true,
+    "simFixedStepSec": 0.05
+  },
+  "defenderDeploy": {
+    "rowDistancesFromWallM": [2.5, 4.5, 6.5],
+    "meleeEngageRangeM": 1.4
+  },
+  "mopUp": {
+    "enabled": true,
+    "minElapsedSec": 25,
+    "maxRemainingEnemies": 3,
+    "maxRemainingHpRatio": 0.1,
+    "noDamageWindowSec": 8
+  }
+}

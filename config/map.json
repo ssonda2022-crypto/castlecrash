@@ -1,0 +1,122 @@
+{
+  "castleScale": 3.2,
+  "approachLength": 19.6,
+  "islandMargin": 3.5,
+  "baseCastle": {
+    "courtyardSize": 9.6,
+    "wallDistance": 5.9,
+    "towerSlotDistance": 5.1,
+    "wallWidth": 7.4,
+    "wallHeight": 1.25,
+    "keepHeight": 2.2,
+    "gateWidth": 2.2
+  },
+  "wallHeightScale": 1.6,
+  "keepHeightScale": 1.664,
+  "lanes": {
+    "count": 4
+  },
+  "unitSizeReference": {
+    "baseWallHeight": 2.0,
+    "soldierRatio": 0.4,
+    "heroRatio": 0.7,
+    "giantRatio": 1.0,
+    "bodyDiameter": 1.04
+  },
+  "island": {
+    "radius": 41.98,
+    "polygonSides": 18,
+    "seed": 1337,
+    "gapBetweenIslands": 10.0,
+    "centerOffsetFromOrigin": 46.98,
+    "skirtDepth": 5.6
+  },
+  "castleZone": {
+    "courtyardSize": 30.72,
+    "wallDistance": 18.88,
+    "towerSlotDistance": 16.32,
+    "wallWidth": 23.68,
+    "wallHeight": 2.0,
+    "keepHeight": 3.66,
+    "gateWidth": 7.04
+  },
+  "outerField": {
+    "innerRadius": 20.16,
+    "outerRadius": 24.8,
+    "widthPerSide": 35.2
+  },
+  "approachZone": {
+    "startDistance": 24.8,
+    "endDistance": 38.48,
+    "length": 19.6,
+    "width": 30.72,
+    "visualRoadWidth": 3.2,
+    "forecourtRadius": 4.2,
+    "laneCount": 4,
+    "laneOffsets": [-9.6, -3.2, 3.2, 9.6],
+    "lateralMargin": 4.8
+  },
+  "pathWaypoints": {
+    "N": [
+      [0.0, -38.48],
+      [-2.3, -33.48],
+      [2.1, -27.78],
+      [-0.7, -22.78],
+      [0.0, -18.88]
+    ],
+    "E": [
+      [38.48, 0.0],
+      [33.48, -2.2],
+      [27.78, 2.3],
+      [22.78, -0.8],
+      [18.88, 0.0]
+    ],
+    "S": [
+      [0.0, 38.48],
+      [2.4, 33.48],
+      [-2.0, 27.78],
+      [0.8, 22.78],
+      [0.0, 18.88]
+    ],
+    "W": [
+      [-38.48, 0.0],
+      [-33.48, 2.1],
+      [-27.78, -2.2],
+      [-22.78, 0.7],
+      [-18.88, 0.0]
+    ]
+  },
+  "courtyardSlots": [
+    [-12.6, -7.8],
+    [-7.8, -12.6],
+    [12.6, -7.8],
+    [7.8, -12.6],
+    [12.6, 7.8],
+    [7.8, 12.6],
+    [-12.6, 7.8],
+    [-7.8, 12.6]
+  ],
+  "unitNavigation": {
+    "separationRadius": 1.44,
+    "separationStrength": 2.0,
+    "laneFollowWeight": 1.0,
+    "adjacentSupportTargetSec": 8.8,
+    "oppositeSupportTargetSec": 12.0,
+    "spawnToWallTargetSec": {
+      "soldier": 8.0,
+      "hero": 9.6,
+      "giant": 12.0,
+      "assassin": 5.6,
+      "ranged": 9.6
+    },
+    "rowDepartureDelaySec": 1.0,
+    "maxRowStaggerSec": 2.0
+  },
+  "camera": {
+    "overviewMinZoom": 0.45,
+    "overviewMaxZoom": 1.1,
+    "focusMinZoom": 0.18,
+    "focusMaxZoom": 1.15,
+    "panLimitRadius": 40.0
+  }
+}

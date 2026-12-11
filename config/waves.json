@@ -1,0 +1,14 @@
+{
+  "clockwiseOrder": ["N", "E", "S", "W"],
+  "multiDirectionStartRound": 99,
+  "baseInfantryCount": 7,
+  "infantryPerRound": 1,
+  "accelStartRound": 13,
+  "infantryQuadraticPerRound": 0.12,
+  "archerStartRound": 5,
+  "archerPerRound": 0,
+  "vanguardStartRound": 99,
+  "vanguardPerTwoRounds": 1,
+  "npcStatScalePerRound": 0.025,
+  "npcAccelStatScalePerRound": 0.006
+}

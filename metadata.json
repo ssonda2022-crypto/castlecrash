@@ -1,0 +1,6 @@
+{
+  "name": "캐슬 클래시 (Castle Clash)",
+  "description": "1:1 경쟁 4방향 로우폴리 3D 디오라마 타워디펜스 전략 게임",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

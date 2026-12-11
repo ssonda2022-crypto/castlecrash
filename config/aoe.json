@@ -1,0 +1,22 @@
+{
+  "rings": {
+    "narrow": {
+      "id": "narrow",
+      "name": "좁은 범위",
+      "radius": 2.0,
+      "color": "#F97316"
+    },
+    "medium": {
+      "id": "medium",
+      "name": "중간 범위",
+      "radius": 3.5,
+      "color": "#EAB308"
+    },
+    "wide": {
+      "id": "wide",
+      "name": "넓은 범위",
+      "radius": 6.0,
+      "color": "#38BDF8"
+    }
+  }
+}

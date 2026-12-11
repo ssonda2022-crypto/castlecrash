@@ -1,0 +1,11 @@
+{
+  "basicCooldownSec": 4,
+  "ultimateCooldownSec": 16,
+  "triggerCondition": "targetInRange",
+  "syncUltimatesAcrossHeroes": false,
+  "cycleStartJitterSec": 4,
+  "heroTypesCount": 7,
+  "towerKillCreditRule": "lastHit",
+  "vfxBudgetWarningMax": 12,
+  "aoeHitCap": null
+}

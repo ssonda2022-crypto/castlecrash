@@ -1,0 +1,183 @@
+{
+  "basicUnits": {
+    "infantry": {
+      "id": "infantry",
+      "name": "일반 검병",
+      "defenseCost": 25,
+      "mercenaryCost": 25,
+      "hp": 37,
+      "defense": 10,
+      "attack": 5.2,
+      "attackIntervalSec": 1.0,
+      "range": 1.4,
+      "moveSpeed": 2.8,
+      "requiresResearch": null
+    },
+    "npcInfantry": {
+      "id": "npcInfantry",
+      "name": "NPC 침공병",
+      "hp": 35,
+      "defense": 10,
+      "attack": 6.2,
+      "attackIntervalSec": 1.0,
+      "range": 1.4,
+      "moveSpeed": 2.8
+    },
+    "archer": {
+      "id": "archer",
+      "name": "일반 궁병",
+      "defenseCost": 35,
+      "mercenaryCost": 40,
+      "hp": 75,
+      "defense": 1,
+      "attack": 16,
+      "attackIntervalSec": 1.1,
+      "range": 5.5,
+      "moveSpeed": 2.6,
+      "requiresResearch": null
+    },
+    "vanguard": {
+      "id": "vanguard",
+      "name": "중갑 방패병",
+      "defenseCost": 55,
+      "mercenaryCost": 65,
+      "hp": 240,
+      "defense": 9,
+      "attack": 15,
+      "attackIntervalSec": 1.25,
+      "range": 1.4,
+      "moveSpeed": 2.2,
+      "requiresResearch": "unlockAdvancedMercs"
+    }
+  },
+  "summons": {
+    "skeleton": {
+      "id": "skeleton",
+      "name": "해골 병사",
+      "hp": 55,
+      "defense": 1,
+      "attack": 9,
+      "attackIntervalSec": 1.1,
+      "range": 1.3,
+      "moveSpeed": 2.9,
+      "maxActivePerOwner": 20
+    },
+    "ogre": {
+      "id": "ogre",
+      "name": "대형 오우거",
+      "hp": 680,
+      "defense": 8,
+      "attack": 24,
+      "attackIntervalSec": 1.8,
+      "range": 1.8,
+      "moveSpeed": 1.9
+    }
+  },
+  "heroes": {
+    "swordsman": {
+      "id": "swordsman",
+      "name": "검사",
+      "defenseCost": 120,
+      "mercenaryCost": 135,
+      "hp": 420,
+      "defense": 8,
+      "attack": 26,
+      "attackIntervalSec": 1.05,
+      "range": 1.6,
+      "moveSpeed": 3.0,
+      "passiveIntervalSec": 5,
+      "heroSkillCooldownSec": 20,
+      "role": "기준 올라운더 · 전방 부채꼴 · 아군 공이속 지휘"
+    },
+    "priest": {
+      "id": "priest",
+      "name": "사제",
+      "defenseCost": 140,
+      "mercenaryCost": 160,
+      "hp": 310,
+      "defense": 4,
+      "attack": 11,
+      "attackIntervalSec": 1.3,
+      "range": 6.0,
+      "moveSpeed": 2.6,
+      "passiveIntervalSec": 7,
+      "heroSkillCooldownSec": 20,
+      "role": "회복/부활 · 광역힐 5%"
+    },
+    "giant": {
+      "id": "giant",
+      "name": "거인족",
+      "defenseCost": 150,
+      "mercenaryCost": 170,
+      "hp": 780,
+      "defense": 14,
+      "attack": 30,
+      "attackIntervalSec": 1.9,
+      "range": 1.8,
+      "moveSpeed": 2.0,
+      "passiveIntervalSec": 7,
+      "heroSkillCooldownSec": 20,
+      "role": "고방어 탱커 · 함성 도발 & 방어 +100%"
+    },
+    "assassin": {
+      "id": "assassin",
+      "name": "살수",
+      "defenseCost": 155,
+      "mercenaryCost": 175,
+      "hp": 260,
+      "defense": 3,
+      "attack": 42,
+      "attackIntervalSec": 0.75,
+      "range": 1.5,
+      "moveSpeed": 3.8,
+      "passiveIntervalSec": 6,
+      "heroSkillCooldownSec": 20,
+      "role": "순간이동 · 적 영웅 우선 암살 · 연막 회피"
+    },
+    "shaman": {
+      "id": "shaman",
+      "name": "부두술사",
+      "defenseCost": 165,
+      "mercenaryCost": 185,
+      "hp": 330,
+      "defense": 4,
+      "attack": 15,
+      "attackIntervalSec": 1.25,
+      "range": 5.8,
+      "moveSpeed": 2.6,
+      "passiveIntervalSec": 7,
+      "heroSkillCooldownSec": 20,
+      "role": "타워 둔화/속박/버프 · 광역 저주"
+    },
+    "mage": {
+      "id": "mage",
+      "name": "마법사",
+      "defenseCost": 180,
+      "mercenaryCost": 205,
+      "hp": 290,
+      "defense": 3,
+      "attack": 22,
+      "attackIntervalSec": 1.2,
+      "range": 7.0,
+      "moveSpeed": 2.6,
+      "passiveIntervalSec": 7,
+      "heroSkillCooldownSec": 20,
+      "role": "화염/얼음/마나회복 · 체인라이트닝 8연쇄"
+    },
+    "warlock": {
+      "id": "warlock",
+      "name": "흑마법사",
+      "defenseCost": 195,
+      "mercenaryCost": 220,
+      "hp": 320,
+      "defense": 4,
+      "attack": 14,
+      "attackIntervalSec": 1.35,
+      "range": 8.0,
+      "moveSpeed": 2.4,
+      "passiveIntervalSec": 7,
+      "heroSkillCooldownSec": 20,
+      "role": "해골 소환(최대 20) · 대형 오우거 소환"
+    }
+  }
+}

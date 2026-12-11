@@ -1,0 +1,134 @@
+{
+  "castle": {
+    "innerMaxHp": 1000,
+    "wallMaxHpPerSide": 590,
+    "towerSlotsPerSide": 3,
+    "totalTowerSlots": 8,
+    "cornerTowerStopRule": "any",
+    "towerSlots": [
+      { "index": 0, "label": "북·서 모서리", "isCorner": true, "defendsDirections": ["N", "W"], "adjacentFaces": ["N", "W"] },
+      { "index": 1, "label": "북(N) 중앙", "isCorner": false, "defendsDirections": ["N"], "adjacentFaces": ["N"] },
+      { "index": 2, "label": "북·동 모서리", "isCorner": true, "defendsDirections": ["N", "E"], "adjacentFaces": ["N", "E"] },
+      { "index": 3, "label": "동(E) 중앙", "isCorner": false, "defendsDirections": ["E"], "adjacentFaces": ["E"] },
+      { "index": 4, "label": "동·남 모서리", "isCorner": true, "defendsDirections": ["E", "S"], "adjacentFaces": ["E", "S"] },
+      { "index": 5, "label": "남(S) 중앙", "isCorner": false, "defendsDirections": ["S"], "adjacentFaces": ["S"] },
+      { "index": 6, "label": "남·서 모서리", "isCorner": true, "defendsDirections": ["S", "W"], "adjacentFaces": ["S", "W"] },
+      { "index": 7, "label": "서(W) 중앙", "isCorner": false, "defendsDirections": ["W"], "adjacentFaces": ["W"] }
+    ],
+    "lanesPerSide": 4,
+    "courtyardSlots": 8,
+    "courtyardBuildingRules": {
+      "maxPerType": {
+        "barracks": 4,
+        "researchLab": 1,
+        "repairCenter": 1
+      },
+      "demolishRefundRate": 0.25
+    }
+  },
+  "centralTower": {
+    "name": "중앙 기본타워",
+    "damage": 11,
+    "attackIntervalSec": 1.0,
+    "range": 23.27,
+    "rangeMarginBeyondWallContactM": 1.5
+  },
+  "defenseTowers": {
+    "archer": {
+      "id": "archer",
+      "name": "궁수탑",
+      "cost": 100,
+      "damage": 19,
+      "attackIntervalSec": 1.0,
+      "rangeLaneMultiplier": 1.6,
+      "range": 10.24,
+      "upgradeBaseCost": 40,
+      "upgradeCostStep": 20,
+      "maxLevel": 8,
+      "evolutions": {
+        "4": [
+          { "id": "crossbow", "name": "석궁탑", "rangeLaneMultiplier": 2.0, "range": 12.8, "bonusRange": 2.56, "bonusDamagePct": 0.35 },
+          { "id": "rapid_archer", "name": "연발 궁수탑", "bonusAttackSpeedPct": 0.45, "multiShot": 2 }
+        ],
+        "7": [
+          { "id": "ballista", "name": "발리스터", "rangeLaneMultiplier": 2.5, "range": 16.0, "bonusRange": 5.76, "bonusDamagePct": 0.8 },
+          { "id": "poison_archer", "name": "독화살탑", "poisonDps": 12, "poisonDurationSec": 4, "seekUnpoisoned": true }
+        ]
+      }
+    },
+    "cannon": {
+      "id": "cannon",
+      "name": "대포탑",
+      "cost": 70,
+      "damage": 34,
+      "attackIntervalSec": 1.8,
+      "range": 9.0,
+      "splashRadius": 2.2,
+      "upgradeBaseCost": 45,
+      "upgradeCostStep": 25,
+      "maxLevel": 8,
+      "evolutions": {
+        "4": [
+          { "id": "mortar", "name": "박격포탑", "bonusRange": 3.0, "splashRadius": 3.2 },
+          { "id": "twin_cannon", "name": "쌍열 포탑", "bonusAttackSpeedPct": 0.4 }
+        ],
+        "7": [
+          { "id": "siege_howitzer", "name": "공성 유탄포", "bonusDamagePct": 0.75, "splashRadius": 4.0 },
+          { "id": "shrapnel_cannon", "name": "산탄 포탑", "armorBreakPct": 0.25 }
+        ]
+      }
+    },
+    "arcane": {
+      "id": "arcane",
+      "name": "마법탑",
+      "cost": 65,
+      "damage": 20,
+      "attackIntervalSec": 1.2,
+      "range": 9.5,
+      "slowPct": 0.15,
+      "upgradeBaseCost": 45,
+      "upgradeCostStep": 22,
+      "maxLevel": 8,
+      "evolutions": {
+        "4": [
+          { "id": "frost_spire", "name": "서리 첨탑", "slowPct": 0.3 },
+          { "id": "flame_spire", "name": "화염 첨탑", "burnDps": 14 }
+        ],
+        "7": [
+          { "id": "storm_obelisk", "name": "폭풍 오벨리스크", "chainCount": 4 },
+          { "id": "void_prism", "name": "공허 프리즘", "bonusDamagePct": 0.7 }
+        ]
+      }
+    }
+  },
+  "barracks": {
+    "id": "barracks",
+    "name": "배럭스",
+    "buildCost": 100,
+    "maxLevel": 8,
+    "upgradeCosts": [0, 65, 85, 110, 140, 175, 215, 260],
+    "productionByLevel": [2, 3, 4, 5, 7, 8, 10, 12],
+    "evolutionLevels": [4, 7],
+    "rowDistribution": [0.6, 0.3, 0.1]
+  },
+  "productionBuildings": {
+    "researchLab": {
+      "id": "researchLab",
+      "name": "연구소",
+      "baseCost": 120,
+      "upgradeCosts": [0, 150],
+      "maxLevel": 2,
+      "costIncrementPerOwned": 0,
+      "maxCount": 1
+    },
+    "repairCenter": {
+      "id": "repairCenter",
+      "name": "수리센터",
+      "baseCost": 90,
+      "costIncrementPerOwned": 80,
+      "healInnerHpPerRound": 45,
+      "maxCumulativeHealCap": 300,
+      "maxCount": 1
+    }
+  }
+}

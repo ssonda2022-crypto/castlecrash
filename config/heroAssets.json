@@ -1,0 +1,29 @@
+{
+  "reviveCostRate": 0.2,
+  "restRoundsFree": 1,
+  "dispatchIncomeRate": 0.10,
+  "infantryConvertible": false,
+  "heroConvertible": true,
+  "priceEscalationPerOwned": 0.15,
+  "duplicateLimit": null,
+  "maxHeroes": null,
+  "unlockRequiresLab": true,
+  "unlockManaCosts": {
+    "swordsman": 0,
+    "giant": 0,
+    "mage": 8,
+    "priest": 8,
+    "warlock": 10,
+    "shaman": 10,
+    "assassin": 8
+  },
+  "unlockedByMana": {
+    "swordsman": false,
+    "giant": false,
+    "priest": true,
+    "assassin": true,
+    "shaman": true,
+    "mage": true,
+    "warlock": true
+  }
+}

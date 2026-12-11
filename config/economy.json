@@ -1,0 +1,42 @@
+{
+  "initialGold": 150,
+  "baseRoundIncome": 100,
+  "incomePerRoundScale": 10,
+  "npcKillGoldBase": 8,
+  "enemySoldierKillGold": 1,
+  "mercIncomeBrackets": {
+    "tier1CapRaw": 40,
+    "tier1Rate": 1.0,
+    "tier2CapRaw": 80,
+    "tier2Rate": 0.5,
+    "tier3Rate": 0.25
+  },
+  "siegeWallDamageGoldPerHp": 0.15,
+  "siegeInnerDamageGoldPerHp": 0.30,
+  "siegeBonusRoundCap": 150,
+  "soldierAttackIncome": {
+    "mode": "next_round",
+    "perSoldierNextRound": 3.0,
+    "nextRoundCap": 50,
+    "perSoldierCumulative": 0.55
+  },
+  "mercRowSpawnDelaysSec": [0, 1.0, 2.0],
+  "hideOpponentBuildSummary": true,
+  "mana": {
+    "initial": 0
+  },
+  "workers": {
+    "initial": 0,
+    "hireCostBase": 40,
+    "hireCostStep": 10,
+    "maxCount": 8,
+    "baseManaPerWorker": 1.35,
+    "fullEfficiencyLimit": 4,
+    "saturatedEfficiencyRate": 0.5,
+    "manaPerGoldValue": 10
+  },
+  "buildDurationSec": 35,
+  "combatMaxDurationSec": 60,
+  "settlementDurationSec": 4,
+  "timeoutHpToCastleDamageRatio": 0.12
+}
